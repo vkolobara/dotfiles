@@ -174,6 +174,7 @@ The remaining skills load only when relevant:
 | `simplify-change` | Simplify selected code while preserving behavior |
 | `prepare-pr` | Verify the final change and prepare a PR draft or requested publication |
 | `handoff` | Capture current state, evidence, and the next action for another agent |
+| `grill-me` | On request, interview the user in short rounds to settle a plan before acting |
 | `herdr` | Control Herdr when explicitly requested from a Herdr-managed pane |
 
 The review workflow uses tuicr, installed through mise. Invoke

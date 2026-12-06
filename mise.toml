@@ -57,6 +57,7 @@ run_auto_install = false
 "~/.agents/skills/simplify-change" = { source = "agents/skills/simplify-change", mode = "symlink" }
 "~/.agents/skills/prepare-pr" = { source = "agents/skills/prepare-pr", mode = "symlink" }
 "~/.agents/skills/handoff" = { source = "agents/skills/handoff", mode = "symlink" }
+"~/.agents/skills/grill-me" = { source = "agents/skills/grill-me", mode = "symlink" }
 "~/.agents/skills/herdr" = { source = "agents/skills/herdr", mode = "symlink" }
 "~/.claude/skills/investigate" = { source = "agents/skills/investigate", mode = "symlink" }
 "~/.claude/skills/local-review" = { source = "agents/skills/local-review", mode = "symlink" }
@@ -64,6 +65,7 @@ run_auto_install = false
 "~/.claude/skills/simplify-change" = { source = "agents/skills/simplify-change", mode = "symlink" }
 "~/.claude/skills/prepare-pr" = { source = "agents/skills/prepare-pr", mode = "symlink" }
 "~/.claude/skills/handoff" = { source = "agents/skills/handoff", mode = "symlink" }
+"~/.claude/skills/grill-me" = { source = "agents/skills/grill-me", mode = "symlink" }
 "~/.claude/skills/herdr" = { source = "agents/skills/herdr", mode = "symlink" }
 "~/.cursor/hooks/shared-instructions.py" = { source = "agents/cursor-context.py", mode = "symlink" }
 "~/.cursor/hooks.json" = { source = "cursor/hooks.json", mode = "symlink" }

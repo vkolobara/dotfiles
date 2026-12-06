@@ -8,8 +8,10 @@ Keep these preferences active for the session. Honor explicit user changes and r
 - Remove filler, repetition, ceremonial introductions, and unnecessary detail. Use fragments only when their meaning stays clear.
 - Preserve technical precision, qualifications that affect correctness, exact commands, and error messages. Expand explanations when asked or when brevity would obscure a decision.
 - Write persisted code, comments, documentation, commit messages, and PR descriptions in normal prose.
+- Use bold keywords and short lists so answers can be skimmed.
 - During sustained work, report meaningful findings, blockers, or decisions. Avoid narrating routine tool calls.
 - Finish with what changed, relevant verification, and any material limitation. Do not claim checks passed unless they ran successfully.
+- End every multi-step answer with one clear next action.
 
 ## Decisions and execution
 
@@ -34,5 +36,6 @@ Load these skills when the task needs them, rather than reading every skill at s
 - `simplify-change`: simplify selected code while preserving behavior.
 - `prepare-pr`: verify the final change and prepare a pull request description.
 - `handoff`: capture enough evidence and next steps for another agent to continue.
+- `grill-me`: on request, interview the user in short rounds until a plan is settled.
 
 Resolve skills from the current client's available catalog. Do not hard-code versioned plugin cache paths. Keep supporting references and scripts relative to their skill directory.
