@@ -1,2 +1,15 @@
 #!/bin/sh
-exec ssh mac pmset sleepnow
+# Herdr's open connection sends keepalives that wake the Mac within seconds, so
+# disconnect it first. The work command enables it again.
+id=$(herdr machine list | awk '$2 == "mac" { print $1; exit }')
+[ -z "$id" ] || herdr machine disable "$id"
+
+# Herdr leaves its shared SSH connection open for ten minutes; %C matches only the Mac's.
+hash=$(ssh -G -o ControlPath=%C mac | awk '$1 == "controlpath" { print $2 }')
+for socket in "/tmp/hssh-$(id -u)"/*-"$hash"; do
+    [ ! -S "$socket" ] || ssh -S "$socket" -O exit mac
+done
+
+# Stop the caffeinate that work started, then sleep after this connection has
+# closed, so its last packets do not wake the Mac.
+exec ssh mac 'nohup sh -c "pkill -xf \"caffeinate -s\"; sleep 3; pmset sleepnow" >/dev/null 2>&1 &'

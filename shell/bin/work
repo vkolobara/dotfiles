@@ -7,10 +7,13 @@ if [ -s "$cache" ]; then
     wol "$(cat "$cache")" >/dev/null
 fi
 
+# caffeinate -s keeps the Mac running with its lid closed, and only applies on the
+# charger. caffeinate -u counts as user activity, which turns a network wake into a full one.
+wake='sh -c "(pgrep -xf \"caffeinate -s\" || exec nohup caffeinate -s) </dev/null >/dev/null 2>&1 & caffeinate -u -t 2"'
+
 connected=
 for _ in $(seq 20); do
-    # caffeinate -u counts as user activity, which turns a network wake into a full one.
-    if ssh -o ConnectTimeout=2 mac caffeinate -u -t 2 2>/dev/null; then
+    if ssh -o ConnectTimeout=2 mac "$wake" 2>/dev/null; then
         connected=1
         break
     fi
@@ -33,4 +36,7 @@ elif [ ! -s "$cache" ]; then
     echo "work: connected, but could not find the Mac's hardware address to wake it later" >&2
 fi
 
+# The macsleep command disables the machine so that it can stay asleep.
+id=$(herdr machine list | awk '$2 == "mac" { print $1; exit }')
+[ -z "$id" ] || herdr machine enable "$id"
 exec herdr machine reconnect mac
