@@ -609,6 +609,16 @@ binds {
     Mod+Shift+P { power-off-monitors; }
 }
 
+// Matched by serial so other displays on the same port keep their own settings.
+// Must stay above dms/outputs.kdl, whose HDMI-A-1 entry also matches this display.
+output "Dell Inc. DELL U2419H 9KWPNS2" {
+    mode "1920x1080@60.000"
+    scale 1
+    transform "normal"
+    // Centered above the laptop (eDP-1 is 2880 wide at y=544).
+    position x=480 y=-536
+}
+
 include "dms/outputs.kdl"
 
 // include "dms/windowrules.kdl"
