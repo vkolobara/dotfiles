@@ -14,6 +14,7 @@ platform = "arch"
 "pacman:brightnessctl" = "latest"
 "pacman:grim" = "latest"
 "pacman:slurp" = "latest"
+"pacman:wol" = "latest"
 "pacman:adw-gtk-theme" = "latest"
 "pacman:qt6ct" = "latest"
 "pacman:adwaita-fonts" = "latest"
@@ -29,6 +30,8 @@ platform = "arch"
 "aur:netbird-ui-bin" = "latest"
 
 [dotfiles]
+"~/.local/bin/work" = { source = "shell/bin/work", mode = "symlink" }
+"~/.local/bin/macsleep" = { source = "shell/bin/macsleep", mode = "symlink" }
 "~/.config/DankMaterialShell/settings.json/theme" = { source = "dms/settings.json", template = "tera", merge = true }
 "~/.config/fontconfig/conf.d/99-programming-fonts.conf" = { source = "fonts/99-programming-fonts.conf", mode = "symlink" }
 "~/.config/DankMaterialShell/settings.json/fonts" = { source = "fonts/dms.json", merge = true }

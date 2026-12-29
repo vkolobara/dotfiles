@@ -1,0 +1,36 @@
+#!/bin/sh
+# Wake the Mac and reconnect it in herdr. Expects an ssh host and a saved herdr
+# machine that are both named "mac".
+cache="${XDG_STATE_HOME:-$HOME/.local/state}/work/mac-address"
+
+if [ -s "$cache" ]; then
+    wol "$(cat "$cache")" >/dev/null
+fi
+
+connected=
+for _ in $(seq 20); do
+    # caffeinate -u counts as user activity, which turns a network wake into a full one.
+    if ssh -o ConnectTimeout=2 mac caffeinate -u -t 2 2>/dev/null; then
+        connected=1
+        break
+    fi
+    sleep 1
+done
+
+if [ -z "$connected" ]; then
+    echo "work: could not reach the Mac over ssh" >&2
+    [ -s "$cache" ] || echo "work: wake address not known yet; wake the Mac by hand and run work once" >&2
+    exit 1
+fi
+
+# The hardware address is only visible while the Mac is awake, so save it for the next wake.
+ip=$(ssh -G mac | awk '$1 == "hostname" { print $2 }')
+address=$(ip neigh show "$ip" | awk '{ for (i = 1; i < NF; i++) if ($i == "lladdr") { print $(i + 1); exit } }')
+if [ -n "$address" ]; then
+    mkdir -p "$(dirname "$cache")"
+    printf '%s\n' "$address" >"$cache"
+elif [ ! -s "$cache" ]; then
+    echo "work: connected, but could not find the Mac's hardware address to wake it later" >&2
+fi
+
+exec herdr machine reconnect mac

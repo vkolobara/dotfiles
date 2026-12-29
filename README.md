@@ -47,6 +47,7 @@ separately if it overrides mise.
 | `agents/cursor-context.py`, `cursor/hooks.json` | Load shared instructions into local Cursor sessions |
 | `ghostty/config.ghostty` | Terminal font and theme; opens Herdr in the first window |
 | `systemd/ghostty/override.conf` | Arch: lets the Ghostty user service start reliably for Niri's terminal key |
+| `shell/bin/work`, `shell/bin/macsleep` | Arch: wake the Mac and reconnect it in Herdr, or put it to sleep; needs an SSH host and a Herdr machine named `mac` |
 | `herdr/` | Agent workspace config, pickers, task scripts, and the PR status plugin ([keys](herdr/KEYBOARD.md)) |
 
 Fish, Neovim, Ghostty, Herdr, and the global mise configuration are linked on both
